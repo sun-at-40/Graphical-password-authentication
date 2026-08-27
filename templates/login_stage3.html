@@ -321,13 +321,11 @@
 
     <script>
         const pinSequence = [];
-        const selectedImages = [];
         const submitBtn = document.getElementById('submitBtn');
         
         function selectImage(num) {
-            if (pinSequence.length < 4 && !selectedImages.includes(num)) {
+            if (pinSequence.length < 4) {
                 pinSequence.push(num);
-                selectedImages.push(num);
                 
                 // Update PIN display
                 document.getElementById(`pin${pinSequence.length}`).textContent = num;
@@ -355,7 +353,6 @@
         function resetSelection() {
             // Clear PIN sequence
             pinSequence.length = 0;
-            selectedImages.length = 0;
             
             // Reset PIN display
             for (let i = 1; i <= 4; i++) {
